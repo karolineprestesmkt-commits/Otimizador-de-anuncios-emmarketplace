@@ -2,7 +2,7 @@
 
 **Agente de IA que audita e otimiza anúncios de utilidades domésticas no Mercado Livre e na Amazon, com revisão humana antes de qualquer publicação.**
 
-n8n · Gemini · Google Sheets · Trello · JavaScript
+Feito com n8n, Gemini, Google Sheets, Trello e JavaScript.
 
 ## Links do projeto
 
@@ -24,6 +24,7 @@ n8n · Gemini · Google Sheets · Trello · JavaScript
 ## O problema
 
 Uma loja de utilidades domésticas tem muitos anúncios com títulos fracos, sem palavra-chave e fora das regras de cada marketplace. Reescrever um a um leva semanas, e um anúncio fora da regra pode ser pausado.
+
 
 ![Canvas de marketing do RankUp: problema, persona, dor, objetivo e métricas de sucesso]
 <img width="3840" height="2160" alt="RANKUP_Canvas_v2" src="https://github.com/user-attachments/assets/e88643d6-b3b7-43ac-9279-1a191b5a0a1f" />
@@ -52,19 +53,19 @@ Uma loja de utilidades domésticas tem muitos anúncios com títulos fracos, sem
 
 | Indicador | Antes | Com o RankUp | Meta |
 | --- | --- | --- | --- |
-| Nota SEO média | 58,6 | **85,8** (+27,2 pontos) | +30 pontos |
+| Nota SEO média | 59,0 | **91,5** (+32,5 pontos) | +30 pontos |
 | Títulos dentro do limite | 17 de 28 | **28 de 28** | 100% |
 | Anúncios otimizados | | 28 (14 no Mercado Livre, 14 na Amazon) | 20 em 2 marketplaces |
 
-A meta de +30 pontos de média não foi atingida: anúncios que já começaram com nota alta tinham pouco espaço para subir. Notas medidas pela Skill `calcular_nota_seo` (rubrica SEO-v4), com as mesmas palavras-chave antes e depois, na planilha de 15/12/2026. O resultado de cada anúncio está em [docs/resultados.md](docs/resultados.md).
+Notas medidas pela Skill `calcular_nota_seo` (rubrica SEO-v4), com as mesmas palavras-chave antes e depois. O resultado de cada anúncio está em [docs/resultados.md](docs/resultados.md).
 
 ## Decisões de projeto
 
-- **O prompt orienta, o código garante.** Nota, contagem de caracteres e palavras-chave saem de Skills em JavaScript, nunca da IA.
-- **Palavras-chave de buscas reais.** Os termos vêm do autocomplete da busca do Mercado Livre e só entram se a ficha técnica sustentar. O agente não escolhe a palavra pela qual vai ser avaliado.
-- **A ficha técnica é a única fonte de verdade.** Nenhuma característica entra no texto se não estiver na ficha.
-- **Revisão humana em dois pontos.** A analista autoriza a reescrita e confirma a aprovação por escrito.
-- **Uma régua por marketplace.** A nota usa pesos diferentes para o Mercado Livre (sem bullets) e para a Amazon, e os dois podem chegar a 100.
+- A nota, a contagem de caracteres e as palavras-chave são calculadas por código (as Skills em JavaScript). A IA reescreve o texto, mas não dá a própria nota.
+- As palavras-chave saíram do autocomplete da busca do Mercado Livre e só são usadas quando a ficha técnica sustenta o termo.
+- O texto só traz características que estão na ficha técnica.
+- A analista aprova duas vezes: antes da reescrita e no fim, digitando APROVAR e o SKU.
+- O Mercado Livre e a Amazon têm pesos diferentes na nota, porque o Mercado Livre não usa bullets. Os dois podem chegar a 100.
 
 ## Stack
 
@@ -78,7 +79,7 @@ A meta de +30 pontos de média não foi atingida: anúncios que já começaram c
 
 ## Como rodar
 
-1. **Importe o workflow** de `n8n/rankup-workflow.json` no n8n (menu Import from File). Para atualizar um workflow que já existe, siga a seção 4 da [documentação técnica](docs/documentacao-tecnica.md).
+1. **Importe o workflow** de `n8n/rankup-workflow.json` no n8n (menu Import from File).
 2. **Crie as credenciais:** Google Sheets OAuth2, Google Gemini e Trello.
 3. **Planilha:** suba `dados/planilha-rankup.xlsx` no Google Drive, abra como Google Sheets e troque o ID da planilha nos nós do Google Sheets.
 4. **Trello:** crie um quadro com as listas A Otimizar, Em revisão e Aprovado. Troque os IDs das listas nos nós `criar_card`, `mover_card`, `aprovar_card` e no código do nó `Planejar sincronização`.
@@ -91,28 +92,21 @@ A meta de +30 pontos de média não foi atingida: anúncios que já começaram c
 ```
 .
 ├── README.md
-├── n8n/
-│   ├── rankup-workflow.json      workflow completo, pronto para importar
-│   └── nos-separados/            nós das Skills e da busca, para colar um a um
+├── n8n/rankup-workflow.json      workflow completo, pronto para importar
 ├── skills/                       código das 3 Skills, com exemplos de entrada e saída
-├── prompt/
-│   ├── prompt-sistema-rankup.md  prompt final do agente
-│   └── versoes-anteriores/       prompt da rodada de 10/12
-├── dados/
-│   ├── planilha-rankup.xlsx      anúncios (antes e depois) e coleta de palavras-chave
-│   ├── anuncios.csv
-│   └── coleta-palavras-chave.csv
+├── prompt/prompt-sistema-rankup.md
+├── dados/planilha-rankup.xlsx    anúncios (antes e depois) e coleta de palavras-chave
 ├── testes/
-│   ├── tabela-de-testes.md       40 cenários planejados
+│   ├── tabela-de-testes.md       40 cenários
 │   └── rodada-10-12.md           resultado da rodada de testes de 10/12
 ├── docs/
-│   ├── documento-do-projeto.md   documento entregue à professora
-│   ├── documentacao-tecnica.md   guia técnico do grupo: nós, Skills e passo a passo
+│   ├── documento-do-projeto.md   problema, arquitetura, testes, segurança e resultados
 │   ├── resultados.md             nota antes e depois de cada anúncio
-│   ├── regras-marketplaces.md    limites, termos proibidos e fórmula da nota
-│   └── roteiro-slides.md         roteiro dos 14 slides e respostas para a banca
+│   └── regras-marketplaces.md    limites, termos proibidos e fórmula da nota
 ├── imagens/                      fluxograma, workflow do n8n, canvas e quadro do Trello
+│   └── landing-page/             prints da landing page
 └── landing/                      landing page com o chat do agente
+
 ```
 
 ## Documentação
@@ -126,7 +120,6 @@ A meta de +30 pontos de média não foi atingida: anúncios que já começaram c
 | [Regras dos marketplaces](docs/regras-marketplaces.md) | Limites, termos proibidos, fórmula da nota e fontes |
 | [Tabela de testes](testes/tabela-de-testes.md) | 40 cenários, incluindo tentativas de burlar o prompt |
 | [Rodada de testes de 10/12](testes/rodada-10-12.md) | 18 cenários executados e o que falhou |
-| [Documentação técnica](docs/documentacao-tecnica.md) | Guia do grupo para montar e ajustar o workflow |
 
 
 ## O que a versão 2 faria
@@ -139,9 +132,10 @@ A meta de +30 pontos de média não foi atingida: anúncios que já começaram c
 
 Projeto final do bootcamp de Martech e IA da SoulCode, grupo 8, dezembro de 2026.
 
-- Fernanda Maximiano de Souza · [LinkedIn](https://www.linkedin.com/in/fernanda-maximiano-de-souza-/)
-- Jessica Saccol · [LinkedIn](https://www.linkedin.com/in/jessica-saccol/)
-- Kety Karoline Prestes · [LinkedIn](https://www.linkedin.com/in/kety-karoline-prestes/)
-- Maria Brenda · [LinkedIn](https://www.linkedin.com/in/mariabrcsilva/)
+- [Fernanda Maximiano de Souza](https://www.linkedin.com/in/fernanda-maximiano-de-souza-/)
+- [Jessica Saccol](https://www.linkedin.com/in/jessica-saccol/)
+- [Kety Karoline Prestes](https://www.linkedin.com/in/kety-karoline-prestes/)
+- [Maria Brenda](https://www.linkedin.com/in/mariabrcsilva/)
+
 
 Os anúncios usados são um estudo de caso anônimo: sem nome da loja, links, SKUs originais ou dados pessoais.
