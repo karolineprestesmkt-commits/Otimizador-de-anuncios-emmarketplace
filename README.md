@@ -15,7 +15,9 @@ n8n · Gemini · Google Sheets · Trello · JavaScript
 | Vídeo da demo | [inserir link] |
 | Slides | [inserir link] |
 
-![Fluxograma do RankUp](imagens/fluxograma-rankup.png)
+![Fluxograma do RankUp]
+<img width="1920" height="1080" alt="RANKUP_Fluxograma_vr2" src="https://github.com/user-attachments/assets/9c712a5a-8685-4626-8ac8-32e32c6a339e" />
+
 
 ---
 
@@ -23,7 +25,9 @@ n8n · Gemini · Google Sheets · Trello · JavaScript
 
 Uma loja de utilidades domésticas tem muitos anúncios com títulos fracos, sem palavra-chave e fora das regras de cada marketplace. Reescrever um a um leva semanas, e um anúncio fora da regra pode ser pausado.
 
-![Canvas de marketing do RankUp: problema, persona, dor, objetivo e métricas de sucesso](imagens/canvas-marketing.png)
+![Canvas de marketing do RankUp: problema, persona, dor, objetivo e métricas de sucesso]
+<img width="3840" height="2160" alt="RANKUP_Canvas_v2" src="https://github.com/user-attachments/assets/e88643d6-b3b7-43ac-9279-1a191b5a0a1f" />
+
 
 ## Como funciona
 
@@ -34,11 +38,15 @@ Uma loja de utilidades domésticas tem muitos anúncios com títulos fracos, sem
 5. Move o card no Trello para Em revisão, já com o título novo e o antes e depois na descrição. O anúncio só vai para Aprovado quando a analista digita `APROVAR [sku]`.
 6. Quando a analista escreve "sincroniza o Trello", o agente deixa o quadro igual à planilha: cria os cards que faltam e move cada um para a coluna do status.
 
-![Quadro do Trello com as colunas A otimizar, Em revisão e Aprovado](imagens/trello-quadro.png)
+![Quadro do Trello com as colunas A otimizar, Em revisão e Aprovado]
+<img width="1917" height="750" alt="image" src="https://github.com/user-attachments/assets/dacc5b96-3888-4c4c-9017-1e86fd1bf253" />
+
 
 ## O workflow no n8n
 
-![Workflow do RankUp no n8n: o agente com 13 ferramentas, a busca e a sincronização com o Trello](imagens/workflow-n8n.png)
+![Workflow do RankUp no n8n: o agente com 13 ferramentas, a busca e a sincronização com o Trello]
+<img width="3840" height="2160" alt="RANKUP_Workflow" src="https://github.com/user-attachments/assets/b9824e52-67eb-4133-b78c-1b5bad44f0fe" />
+
 
 ## Resultados
 
@@ -120,12 +128,12 @@ A meta de +30 pontos de média não foi atingida: anúncios que já começaram c
 | [Rodada de testes de 10/12](testes/rodada-10-12.md) | 18 cenários executados e o que falhou |
 | [Documentação técnica](docs/documentacao-tecnica.md) | Guia do grupo para montar e ajustar o workflow |
 
-## Limitações e próximos passos
 
-- A base de palavras-chave veio só do Mercado Livre. A próxima versão coleta também na Amazon e mede volume de busca.
-- A sincronização vai só da planilha para o Trello: mover um card à mão não muda a planilha.
-- Os termos de pesquisa da Amazon só passaram a ser gravados no fim: 12 dos 14 anúncios da Amazon ainda estão sem eles.
-- A nota mede a qualidade do conteúdo, não a posição na busca, que também depende de preço, avaliações, fotos e frete.
+## O que a versão 2 faria
+
+1. Anúncio a partir da foto do produto: menos digitação da ficha técnica 
+2. Publicar direto no marketplace: depois do APROVAR, sem copiar e colar o texto
+3. Medir o efeito real: visitas e vendas depois de publicado, não só a nota
 
 ## Equipe
 
