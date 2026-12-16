@@ -12,8 +12,8 @@ Feito com n8n, Gemini, Google Sheets, Trello e JavaScript.
 | Quadro do Trello | [Abrir no Trello](https://trello.com/b/1Y2s6rpi/rankup-otimizador-de-anuncios) |
 | Chat do agente | [Abrir o chat](https://rankup.app.n8n.cloud/webhook/478d7e69-562c-4321-946f-c6fefe70ea6e/chat) |
 | Landing page | [Abrir a landing page](https://rankup-ai-otimizador.netlify.app/)  |
-| Vídeo da demo | [inserir link] |
-| Slides | [inserir link] |
+| Vídeo da demo | [[Google Drive](https://drive.google.com/drive/folders/14uFv8j5tAMOqOdYQvtSDXfRTON7rM745)] |
+| Slides | [[Link](https://rankup-ia-martech.netlify.app/)] |
 
 ![Fluxograma do RankUp]
 <img width="1920" height="1080" alt="RANKUP_Fluxograma_vr2" src="https://github.com/user-attachments/assets/9c712a5a-8685-4626-8ac8-32e32c6a339e" />
